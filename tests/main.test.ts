@@ -725,7 +725,11 @@ describe('handleVirtualLinkClickEvent', () => {
         }
     });
 
-    it('ignores non-left mouse buttons', async () => {
+    it.each([
+        ['editing-view candidate', 2, true, true],
+        ['reading-view candidate', 2, false, false],
+        ['middle-click in editing view', 1, true, false],
+    ] as const)('preserves the mouse behavior for %s', async (_case, button, editingCandidate, preserveSelection) => {
         const app = {
             workspace: {
                 getActiveFile: () => makeFile('Notes/Source.md'),
@@ -745,9 +749,12 @@ describe('handleVirtualLinkClickEvent', () => {
         };
 
         const event = {
-            button: 2,
+            button,
             target: {
-                closest: (selector: string) => selector === '.virtual-link-a' ? anchor : null,
+                closest: (selector: string) => {
+                    if (selector === '.cm-content .virtual-link-a') return editingCandidate ? anchor : null;
+                    return selector === '.virtual-link-a' ? anchor : null;
+                },
             },
             preventDefault: jest.fn(),
             stopPropagation: jest.fn(),
@@ -757,7 +764,7 @@ describe('handleVirtualLinkClickEvent', () => {
 
         expect(highlightService.setPending).not.toHaveBeenCalled();
         expect(app.workspace.openLinkText).not.toHaveBeenCalled();
-        expect(event.preventDefault).not.toHaveBeenCalled();
+        expect(event.preventDefault).toHaveBeenCalledTimes(preserveSelection ? 1 : 0);
     });
 
     it('is a no-op when the modifier gate is on and no modifier is held', async () => {

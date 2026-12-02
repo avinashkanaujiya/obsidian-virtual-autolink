@@ -357,6 +357,12 @@ export async function handleVirtualLinkClickEvent(
     requireModifier: boolean,
     e: MouseEvent,
 ): Promise<void> {
+    if (e.button === 2 && getClosestCapableElement(e.target)?.closest('.cm-content .virtual-link-a')) {
+        // Moving the caret into the match removes its decoration and dismisses the menu.
+        // Preserve the selection on mousedown; contextmenu can then run normally.
+        e.preventDefault();
+        return;
+    }
     if (e.button !== 0) return;
 
     const target = resolveVirtualLinkTarget(e.target);
