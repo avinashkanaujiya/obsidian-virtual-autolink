@@ -119,7 +119,7 @@ Any created virtual link will be appended with this suffix. This is useful to di
 By default, the suffix is "🔗".
 When a virtual link points to multiple candidate notes, clicking the virtual link itself now opens all matched notes in sequence. The numbered chooser also includes an `oa` entry first for the same action. Unless "Always show multiple references" is enabled, that chooser stays hidden until you hover the virtual link.
 
-By default (and if the default styling is toggled on in the settings), virtual links add only a very faint underline-like rule while preserving bold, italic, highlights, strikethrough, and existing theme formatting. Editing view decorates the original text instead of replacing it with a plain-text widget; reading view keeps the surrounding formatting elements. The default styling inherits text color rather than applying Obsidian's link color.
+With default styling enabled, virtual links add a thin underline that is subtle in light mode and more visible in dark mode. Bold, italic, highlights, strikethrough, and existing theme formatting are preserved. Editing view decorates the original text instead of replacing it with a plain-text widget; reading view keeps the surrounding formatting elements. The default styling inherits text color rather than applying Obsidian's link color.
 The multi-candidate chooser still waits for a short hover delay before appearing, which avoids flicker when the pointer only passes over a link. Display-text highlights still use the current theme accent.
 You can turn off this default styling in the settings.
 
